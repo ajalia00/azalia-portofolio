@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEOVERSE | Portfolio Keren</title>
+  <!-- Google Fonts: Space Grotesk (modern geometric) + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0f;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      color: #ededf2;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* tema keren: dark mode + neon cyan & purple */
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: rgba(18, 18, 28, 0.7);
+      --glow-cyan: #00f2fe;
+      --glow-purple: #b721ff;
+      --glow-pink: #ff66c4;
+      --accent: #7c3aed;
+      --text-light: #f1f5f9;
+      --text-dim: #94a3b8;
+      --border-glow: rgba(0, 242, 254, 0.2);
+      --shadow-neon: 0 0 12px rgba(0, 242, 254, 0.3);
+      --card-border: 1px solid rgba(0, 242, 254, 0.15);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14141e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--glow-cyan);
+      border-radius: 10px;
+    }
+
+    /* navbar keren */
+    .navbar {
+      padding: 1.5rem 0 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00f2fe, #b721ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 8px rgba(0,242,254,0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--glow-cyan);
+      text-shadow: 0 0 4px cyan;
+    }
+
+    .btn-neon {
+      display: inline-block;
+      background: rgba(255,255,255,0.02);
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--glow-cyan);
+      border: 1px solid var(--glow-cyan);
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-neon:hover {
+      background: var(--glow-cyan);
+      color: #0a0a0f;
+      box-shadow: 0 0 18px var(--glow-cyan);
+      border-color: var(--glow-cyan);
+      transform: translateY(-2px);
+    }
+
+    .btn-solid {
+      background: linear-gradient(95deg, #00f2fe, #b721ff);
+      border: none;
+      color: #0a0a0f;
+      font-weight: 600;
+    }
+    .btn-solid:hover {
+      box-shadow: 0 0 22px rgba(0,242,254,0.6);
+      background: linear-gradient(95deg, #00f2fe, #c05eff);
+      color: #000;
+    }
+
+    /* hero section keren */
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+      justify-content: space-between;
+    }
+
+    .hero-content {
+      flex: 1.2;
+      min-width: 280px;
+    }
+
+    .hero-badge {
+      background: rgba(0, 242, 254, 0.12);
+      display: inline-block;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--glow-cyan);
+      border: 1px solid rgba(0,242,254,0.3);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff, #b0f3ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #00f2fe, #b721ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      max-width: 520px;
+      margin: 1.5rem 0;
+      border-left: 3px solid var(--glow-cyan);
+      padding-left: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-image {
+      flex: 0.8;
+      background: radial-gradient(circle at 30% 20%, rgba(0,242,254,0.1), rgba(183,33,255,0.05));
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      padding: 1.5rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(0,242,254,0.2);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .hero-image i {
+      font-size: 10rem;
+      background: linear-gradient(145deg, #00f2fe, #b721ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* section title glow */
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 600;
+      margin-bottom: 2.8rem;
+      letter-spacing: -0.01em;
+      display: inline-block;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 70%;
+      height: 3px;
+      background: linear-gradient(90deg, #00f2fe, #b721ff);
+      border-radius: 4px;
+    }
+
+    /* project cards - glassmorphism + neon border */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: rgba(18, 18, 28, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: var(--card-border);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      border-color: var(--glow-cyan);
+      box-shadow: 0 0 28px rgba(0,242,254,0.2);
+    }
+
+    .card-img {
+      height: 210px;
+      background: linear-gradient(135deg, #101016, #1a1a2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--glow-cyan);
+    }
+
+    .card-content {
+      padding: 1.6rem;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(0, 242, 254, 0.15);
+      display: inline-block;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      color: var(--glow-cyan);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-content h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-content p {
+      color: #a0aec0;
+      font-size: 0.9rem;
+    }
+
+    /* skills tech badges modern */
+    .skills-wrap {
+      background: rgba(18, 18, 28, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 48px;
+      padding: 2rem;
+      border: 1px solid rgba(0,242,254,0.2);
+      margin-top: 2rem;
+    }
+
+    .skills-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .skill-badge {
+      background: rgba(255,255,255,0.03);
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 500;
+      border: 1px solid rgba(0,242,254,0.25);
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .skill-badge i {
+      margin-right: 8px;
+      color: var(--glow-cyan);
+    }
+    .skill-badge:hover {
+      border-color: var(--glow-cyan);
+      background: rgba(0,242,254,0.05);
+    }
+
+    /* about card stylish */
+    .about-card {
+      background: rgba(18, 18, 28, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 36px;
+      padding: 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      border: 1px solid rgba(0,242,254,0.2);
+      align-items: center;
+    }
+
+    .about-text p {
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 1.8rem;
+      background: rgba(0,0,0,0.4);
+      padding: 1.2rem 1.8rem;
+      border-radius: 48px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00f2fe, #b721ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* contact area - neon glow */
+    .contact-soft {
+      background: rgba(18, 18, 28, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2.8rem 2rem;
+      text-align: center;
+      border: 1px solid var(--glow-cyan);
+      box-shadow: 0 0 25px rgba(0,242,254,0.1);
+    }
+
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.6rem;
+      margin: 2rem 0;
+    }
+
+    .contact-icons a {
+      background: rgba(18, 18, 28, 0.8);
+      width: 58px;
+      height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-size: 1.7rem;
+      color: var(--glow-cyan);
+      transition: 0.25s;
+      border: 1px solid var(--glow-cyan);
+      text-decoration: none;
+    }
+
+    .contact-icons a:hover {
+      background: var(--glow-cyan);
+      color: #0a0a0f;
+      box-shadow: 0 0 20px cyan;
+      transform: translateY(-5px);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid rgba(0,242,254,0.2);
+      margin-top: 2rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 800px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .navbar {
+        flex-direction: column;
+      }
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-desc {
+        border-left: none;
+        padding-left: 0;
+      }
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50%;
+      }
+      .section-title {
+        display: block;
+        text-align: center;
+      }
+      .about-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navbar -->
+  <nav class="navbar">
+    <div class="logo">✦ NEOVERSE</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#projects">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Connect</a>
+    </div>
+    <a href="#contact" class="btn-neon"><i class="fas fa-bolt" style="margin-right: 6px;"></i> Hire me</a>
+  </nav>
+
+  <!-- hero section -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-crown"></i> digital architect & creative coder</div>
+        <h1> selamat <span class="gradient-text">datang</span><br> di portofolio saya</h1>
+        <p class="hero-desc">I'm azalia — UI/UX & front-end specialist. I build immersive, futuristic experiences with a touch of cyber elegance.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-neon btn-solid">Explore cosmos <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn-neon">Contact me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-cube"></i>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile">
+    <h2 class="section-title">✦ meet the creator</h2>
+  
+    <div class="profile-card">
+      <div class="profile-image">
+        <img src="WhatsApp Image 2026-07-28 at 08.38.07.jpeg" alt="profile">
+      </div>
+  
+      <div class="profile-info">
+        <h3>Azalia Dwi Elysa</h3>
+        <p class="role">UI/UX Designer & Front-End Developer</p>
+  
+        <p class="bio">
+          Saya merupakan siswa SMK KRIAN 1 SIOARJO jurusan rekayasa perangkat lunak
+        </p>
+  
+        <div class="profile-actions">
+          <a href="#contact" class="btn-neon btn-solid">Hire Me</a>
+          <a href="#" class="btn-neon">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- projects section 
+  <section id="projects">
+    <h2 class="section-title">⚡ featured projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="card-img"><i class="fas fa-vr-cardboard"></i></div>
+        <div class="card-content"><span class="card-tag">IMMERSIVE WEB</span><h3>NEO SPACE</h3><p>Website interaktif dengan animasi 3D dan efek neon untuk brand teknologi masa depan.</p></div>
+      </div>
+      <div class="project-card">
+        <div class="card-img"><i class="fas fa-chart-line"></i></div>
+        <div class="card-content"><span class="card-tag">DASHBOARD</span><h3>CYBER METRICS</h3><p>Platform analitik real-time dengan UI dark-mode, data visual yang tajam dan modern.</p></div>
+      </div>
+      <div class="project-card">
+        <div class="card-img"><i class="fas fa-robot"></i></div>
+        <div class="card-content"><span class="card-tag">AI TOOL</span><h3>NEURAL STUDIO</h3><p>Generator konten AI dengan interface futuristik dan pengalaman pengguna yang seamless.</p></div>
+      </div>
+      <div class="project-card">
+        <div class="card-img"><i class="fas fa-gamepad"></i></div>
+        <div class="card-content"><span class="card-tag">GAMING</span><h3>ARCADE NEO</h3><p>Landing page untuk komunitas game dengan efek glow & mikro-interaksi dinamis.</p></div>
+      </div>
+      <div class="project-card">
+        <div class="card-img"><i class="fas fa-cloud-moon"></i></div>
+        <div class="card-content"><span class="card-tag">BRANDING</span><h3>ETHEREAL</h3><p>Identitas visual penuh misteri dan gradien neon untuk brand fashion premium.</p></div>
+      </div>
+    </div>
+  </section>
+-->
+  <!-- about + skills -->
+  <section id="about">
+    <h2 class="section-title">⎯ about & tech stack</h2>
+    <div class="about-card">
+      <div class="about-text">
+        <p><i class="fas fa-satellite-dish" style="color: #00f2fe; margin-right: 8px;"></i> azalia dwi elysa</p>
+        <p>Saat ini tersedia untuk kolaborasi freelance maupun full-time project. Saya percaya kode dan desain adalah seni yang bisa mengubah persepsi.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-number">30+</div><div>projects</div></div>
+        <div class="stat"><div class="stat-number">18</div><div>clients</div></div>
+        <div class="stat"><div class="stat-number">5+</div><div>years</div></div>
+      </div>
+    </div>
+
+    <div class="skills-wrap">
+      <div style="text-align: center; font-weight: 600; margin-bottom: 1rem; color: #00f2fe;"><i class="fas fa-microchip"></i> Keahlian Saya</div>
+      <div class="skills-flex">
+        <span class="skill-badge"><i class="fab fa-react"></i> React.js</span>
+        <span class="skill-badge"><i class="fab fa-vuejs"></i> Vue.js</span>
+        <span class="skill-badge"><i class="fab fa-figma"></i> Figma</span>
+        <span class="skill-badge"><i class="fab fa-js"></i> Three.js</span>
+        <span class="skill-badge"><i class="fas fa-database"></i> Firebase</span>
+        <span class="skill-badge"><i class="fab fa-tailwind"></i> Tailwind</span>
+        <span class="skill-badge"><i class="fas fa-crown"></i> Framer Motion</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact futuristic -->
+  <section id="contact">
+    <div class="contact-soft">
+      <i class="fas fa-globe" style="font-size: 2.4rem; color: #00f2fe; margin-bottom: 0.8rem; display: inline-block;"></i>
+      <h3 style="font-size: 1.9rem; font-weight: 700;">ignite the future <span style="color:#b721ff;">✨</span></h3>
+      <p style="max-width: 500px; margin: 0.8rem auto; color: #a5b4fc;">Ready to turn your idea into a cutting-edge digital experience? Let’s connect and build something extraordinary.</p>
+      <div class="contact-icons">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-discord"></i></a>
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <a href="mailto:hello@neoverse.xyz" class="btn-neon btn-solid" style="padding: 0.8rem 2rem;"><i class="fas fa-paper-plane"></i> hello@neoverse.xyz</a>
+      </div>
+      <p style="margin-top: 1.8rem; font-size: 0.8rem; letter-spacing: 1px;">✦ available for worldwide collab ✦</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>© 2025 NEOVERSE — futuristic portfolio | all systems go <i class="fas fa-bolt"></i></p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;">designed with neon & passion</p>
+  </div>
+</div>
+
+<section id="projects">
+    <h2 class="section-title">⚡ My Portfolio</h2>
+  
+    <div class="projects-grid">
+  
+      <div class="project-card">
+        <div class="card-img">
+          <i class="fas fa-school"></i>
+        </div>
+        <div class="card-content">
+          <span class="card-tag">Website</span>
+          <h3>Website Sekolah</h3>
+          <p>
+            Website profil sekolah yang menampilkan informasi jurusan,
+            berita, galeri, serta halaman kontak menggunakan HTML, CSS,
+            dan JavaScript.
+          </p>
+        </div>
+      </div>
+  
+      <div class="project-card">
+        <div class="card-img">
+          <i class="fas fa-cash-register"></i>
+        </div>
+        <div class="card-content">
+          <span class="card-tag">Web Application</span>
+          <h3>Aplikasi Kasir</h3>
+          <p>
+            Sistem kasir sederhana dengan fitur login, manajemen produk,
+            transaksi penjualan, dan laporan menggunakan PHP & MySQL.
+          </p>
+        </div>
+      </div>
+  
+      <div class="project-card">
+        <div class="card-img">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="card-content">
+          <span class="card-tag">CRUD</span>
+          <h3>Data Siswa</h3>
+          <p>
+            Aplikasi CRUD untuk mengelola data siswa lengkap dengan fitur
+            tambah, edit, hapus, dan pencarian data.
+          </p>
+        </div>
+      </div>
+  
+      <div class="project-card">
+        <div class="card-img">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <div class="card-content">
+          <span class="card-tag">UI/UX</span>
+          <h3>Desain Mobile App</h3>
+          <p>
+            Mendesain antarmuka aplikasi mobile menggunakan Figma dengan
+            pendekatan modern, responsif, dan user friendly.
+          </p>
+        </div>
+      </div>
+  
+      <div class="project-card">
+        <div class="card-img">
+          <i class="fas fa-store"></i>
+        </div>
+        <div class="card-content">
+          <span class="card-tag">E-Commerce</span>
+          <h3>Online Shop</h3>
+          <p>
+            Website toko online yang memiliki fitur katalog produk,
+            keranjang belanja, dan checkout sederhana.
+          </p>
+        </div>
+      </div>
+  
+      <div class="project-card">
+        <div class="card-img">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <div class="card-content">
+          <span class="card-tag">Portfolio</span>
+          <h3>Personal Portfolio</h3>
+          <p>
+            Website portofolio pribadi dengan desain futuristik yang
+            menampilkan profil, keterampilan, proyek, dan kontak.
+          </p>
+        </div>
+      </div>
+  
+    </div>
+  </section>
+
+<!-- smooth scroll + extra glow -->
+<script>
+  document.querySelectorAll('.nav-links a, .hero-actions a, .btn-neon[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+ 
+  const cards = document.querySelectorAll('.project-card');
+
+cards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+  });
+});
+</script>
+</body>
+</html>
